@@ -1,0 +1,4 @@
+Moving intervals and both time orientations: 14700
+Exact shear recentering and grid identities: 33840
+Martingale residue scheduling checks: 175406
+Finite checks only. No verification of almost-sure limits or measure rigidity.

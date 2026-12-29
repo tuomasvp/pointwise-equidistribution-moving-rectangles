@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use or reference this manuscript or verification suite, please cite it as below."
+title: "Pointwise Equidistribution in Moving Diagonal Rectangles for Positive-Entropy Toral Measures"
+authors:
+  - family-names: "Peronvuo"
+    given-names: "Tuomas"
+    affiliation: "Independent Researcher"
+date-released: "2026-12-28"
+version: "1.0.0"
+keywords:
+  - "homogeneous dynamics"
+  - "pointwise equidistribution"
+  - "moving rectangles"
+  - "hyperbolic toral automorphisms"
+  - "measure rigidity"
+license: "CC-BY-4.0"

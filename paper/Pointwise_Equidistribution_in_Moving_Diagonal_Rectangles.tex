@@ -1,0 +1,475 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[top=24mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt,footskip=24pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Pointwise Equidistribution in Moving Diagonal Rectangles for Positive-Entropy Toral Measures},pdfauthor={Tuomas Peronvuo}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\II}{\mathrm I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cl}{\overline{Y}}
+\newcommand{\ol}{\overline}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\restr}{\,\big|\,}
+\newcommand{\nn}[1]{\left\lfloor b^n #1\right\rfloor}
+\newcommand{\pf}{\mathcal B}
+\newcommand{\q}[2]{[#1]_{#2}}
+\newcommand{\FO}{\mathsf F}
+\newcommand{\Ent}{h_{\rm j}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Lmad}{\mathbf{LMad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vp}{v_p}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Pp}{\mathbb P^1(\Qp)}
+\newcommand{\ZP}{\mathbb Z[1/p]}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Bdim}{\overline{\dim}_{\rm B}}
+\newcommand{\sL}{\mathrm{SL}_2}
+\newcommand{\sU}{\mathrm{U}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lam}{\lambda}
+\newcommand{\mb}{m_X}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\ssig}{\mathsf S}
+\newcommand{\nnorm}[1]{\left\|#1\right\|}
+\newcommand{\ds}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\hg}[1]{\max(1,|#1|)}
+\newcommand{\al}{\boldsymbol\alpha}
+\newcommand{\ttt}{\boldsymbol\theta}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\rd}[2]{\operatorname{dist}(#1,#2\Z)}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sm}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+
+\title[Pointwise Equidistribution in Moving Rectangles]{Pointwise Equidistribution in Moving Diagonal Rectangles for Positive-Entropy Toral Measures}
+\author{Tuomas Peronvuo}
+\address{Independent Researcher}
+\date{December 28, 2026}
+\subjclass[2020]{37A17, 11J13, 22E40}
+\keywords{Homogeneous dynamics, pointwise equidistribution, moving rectangles, hyperbolic toral automorphisms, measure rigidity}
+
+\begin{document}
+
+\begin{abstract}
+For any hyperbolic toral automorphism $\gamma\in\SL_2(\Z)$ and any ergodic $\gamma$-invariant probability $\lambda$ on $\R^2/\Z^2$ of positive entropy, we prove that for $\lambda$-almost every $v$ and every $C>0$, the moving-rectangle averages $(RH)^{-1}\int_b^{b+H}\int_0^R \delta_{D_s T_t L(v)}\,ds\,dt$ converge to Haar probability on $\SL_3(\R)/\SL_3(\Z)$ as $R,H\to\infty$ independently, uniformly for $|b|\le C(R+H)$ (and along any fixed positive mesh with arbitrary grid phases). Along single moving rays $|t|\le CR$, all weak limits are probabilities whose $D$-ergodic components have positive entropy and whose $T$-averages converge uniformly to Haar. The proof combines uniform martingale and maximal tightness estimates building on the companion no-escape paper~\cite{PerEsc} with a conditional resampling identity and Einsiedler--Katok--Lindenstrauss measure rigidity, without invoking Shi's classification.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+On $X=\SL_3(\R)/\SL_3(\Z)$ let $m$ be Haar probability and put
+\[
+ D_s=\diag(e^{-s/2},e^{-s/2},e^s),\quad
+ T_t=\diag(e^{-t},e^t,1),\quad U(u)=I+uE_{31}.
+\]
+Suppose a probability $\lambda$ on the row torus $\R^2/\Z^2$ is
+invariant and ergodic with positive entropy under $v\mapsto v\gamma$
+for a hyperbolic $\gamma\in\SL_2(\Z)$. Choose $h>0$, $g\in\SL_2(\R)$
+with $\diag(e^{-h},e^h)g=g\gamma^{-2}$, and write
+\[
+ L(v)=\diag(g,1)\sm{I_2}{0}{-v}{1}\Z^3.
+\]
+\begin{theorem}\label{main}
+For $\lambda$-almost every $v$, for every finite $C>0$, as
+$R,H\to\infty$ independently, uniformly for $|b|\le C(R+H)$,
+\[
+ \frac1{RH}\int_b^{b+H}\!\int_0^R
+       \delta_{D_s T_t L(v)}\,ds\,dt \longrightarrow m .
+\]
+The same conclusion holds for normalized sums over any fixed
+positive mesh in either or both variables, with arbitrary grid phases.
+\end{theorem}
+The second interval can grow arbitrarily slowly and can move by a
+distance comparable with the longer side. In particular its location
+and length may be chosen after seeing the point. The eigenbasis
+$g$ matters in the transverse direction.
+
+
+\section{What this gives in a single direction}
+Write $P_R(z)=R^{-1}\int_0^R\delta_{D_s z}\,ds$. Limits are taken
+in the one-point compactification $\bar X$, with infinity fixed.
+\begin{theorem}\label{rays}
+On the same full-measure set, for $R\to\infty$, $|t|\le CR$,
+all limits of $P_R(T_t L(v))$ are probabilities on $X$. Almost every
+ergodic component of each such limit for the $D$ flow has positive
+entropy at time one. Moreover, writing $\mathcal M_C(v)$ for this
+set of limits, we have
+\[
+ \frac1H\int_0^H (T_u)_*\nu\,du\longrightarrow m
+ \qquad(H\to\infty),\quad\text{uniformly in }\nu\in\mathcal M_C(v).
+\]
+\end{theorem}
+In particular the entropy assertion holds at $t=0$ and after
+removing the fixed factor $\diag(g,1)$ there. We do not conclude
+that every element of $\mathcal M_C(v)$ equals $m$.
+
+\paragraph{Strategy.}
+Use the conditional estimates in \cite[Sections~1--2, 9--11]{PerEsc} with
+a concentration bound uniform over linearly many translates.
+Along a suitable grid, a change in the still unobserved part of
+the source is transmitted to the observed lattice by the identical
+unipotent shear. Two conditionally independent samples therefore
+give an exponentially backward-asymptotic pair of distinct lattices.
+Zero entropy would force them to coincide. On rectangles, higher
+rank measure rigidity then identifies Haar measure.
+
+\paragraph{Standing setup.}
+As in \cite[Section~6]{PerEsc}, pass to each of the at most two ergodic
+components for $\gamma^2$, which have positive entropy. Let $\mu$
+be the suspension law on lattices obtained by averaging $T_u L(v)$
+over $0\le u<h$ and that component. It has compact support $K_0$
+and is ergodic for the flow $T$. Choose a small $\tau>0$ with
+$F=T_\tau$ ergodic, use $\Delta=2\tau/3$ and put $B=D_\Delta$.
+
+
+\section{The filtration and averaging sets}
+Take the finite positive-entropy partition of \cite[Sections~1 and~6]{PerEsc}.
+For $\xi$ the sigma field of its past through time zero, two typical
+points in a common past satisfy $x'=U(y(x')-y(x))x$, with a bounded
+measurable coordinate $y$. Indeed their projections agree by
+periodicity, and the small relative shear is unique. In each small
+partition cell use a local flow box for $U$ and its time coordinate.
+The mesh can be made small enough that the whole short displacement
+stays inside the box. Write $\xi_i=F^{-i}\xi$. These fields increase
+to the full field since the diameters of their atoms are
+$O(e^{-\tau i})$ for $i\ge0$. Use the reversed construction separately
+for $F^{-1}$, exchanging the first two axes as in~\cite{PerEsc}.
+
+We average over $1\le k\le K$ and an integer interval $I$ of length
+$J\ge1$ with $|j|\le C(K+J)$ throughout, always with $K\to\infty$.
+Denote this operation by $\mathrm{Av}_{K,I}$. For any fixed bounded
+measurable $f$, almost surely
+\begin{equation}\label{source}
+ \mathrm{Av}_{K,I} f(F^{k+j}L)\longrightarrow\mu(f)
+\end{equation}
+uniformly in these intervals. Indeed the multiplicities of $k+j$
+are trapezoidal with maximum $\min(K,J)$, supported in an interval
+of size $O_C(K+J)$ about zero. Center $f$ and use two-sided
+Birkhoff and summation by parts. The largest absolute centered
+partial sum in that range is $o(K+J)$, and
+$(K+J)\min(K,J)\le2KJ$. The same applies with either sign of $j$,
+and in reversed time.
+
+All almost-sure arguments will be used for only countably many
+tests and integer $C$. Weak limits of pairs on $K_0\times\bar X$
+can be tested against a fixed bounded measurable function of the
+source times a continuous target function, provided we impose
+\eqref{source} also for its errors of continuous $L^1(\mu)$
+approximation. We impose these requirements below before choosing
+the point or the windows.
+
+
+\section{Uniform bounds for the random errors}
+Here is the estimate needed for tightness. For each of the three
+tests in \cite[Sections~9--10]{PerEsc} write $V_{k,n}$ for the bounded
+majorant there, after shifting it to the initial point. In either
+time orientation,
+\[
+ 0\le V_{k,n}\le1,\quad V_{k,n}\in\xi_{k-b_n+l_n},\qquad
+ \EE(V_{k,n}\mid\xi_{k-b_n})\le a_n\le A e^{-\alpha n},
+\]
+where $a_n$ are deterministic, $\alpha>0$, $l_n=O(n+1)$ and
+$b_n$ depends only on $n$. We use membership notation for
+measurability. Set $V_{k,n}=0$ for $n>k\Delta$ as in~\cite{PerEsc}.
+For every sufficiently large integer $M$ we claim
+\begin{equation}\label{tail}
+ \limsup_{K\to\infty}\ \sup_I
+ \mathrm{Av}_{K,I}\sum_{n\ge M} V_{k,n}(F^jL)
+ \ \le C_1\sum_{n\ge M}a_n
+\end{equation}
+almost surely, with $C_1$ depending only on $C$.
+
+First let $J\le K$, so $|j|\le 2CK$. Center each variable by
+subtracting the displayed conditional expectation, giving $Y_{k,n}$.
+For fixed $n,j$, split $k$ into residues modulo $l_n+1$. In each
+class $Y_{k,n}(F^jL)$ are bounded martingale differences, by nesting.
+For $n\le L_K=\lceil B_0\log(2K)\rceil$, Azuma's inequality and
+a union over the residues give, for fixed $\epsilon>0$,
+\[
+ \PP\left(\left|\sum_{k\le K}Y_{k,n}(F^jL)\right|
+ >\frac{\epsilon K}{L_K}\right)
+ \le 2(l_n+1)\exp\left(-\frac{c\epsilon^2 K}{L_K^3}\right)
+\]
+for large $K$, using at most $2K/(l_n+1)$ terms per class.
+This is summable even after summing over all relevant $n,j$.
+The expected sum of the uncentered tails $n>L_K$ over all $k,j$
+is $O_C(K^2 e^{-\alpha L_K})$, summable for $B_0>4/\alpha$.
+Borel--Cantelli proves \eqref{tail} with constant one in this range.
+
+
+For $J>K$ put $Z_K=K^{-1}\sum_{k\le K}\sum_{n\ge M}Y_{k,n}$.
+By orthogonality at distances greater than $l_n$ and
+$\EE Y_{k,n}^2\le a_n$,
+\[
+ \|Z_K\|_2\le K^{-1/2}\sum_{n\ge M}\sqrt{(2l_n+1)a_n}.
+\]
+An average of $|Z_K|\circ F^j$ over $I$ is bounded by a constant
+depending on $C$ times the two-sided ergodic maximal function
+at $L$, because $|j|\le2CJ$. The $L^2$ maximal inequality and
+Borel--Cantelli show that these averages vanish uniformly along
+dyadic $K$. For intermediate $K$, dominate the nonnegative sum
+by that up to the next dyadic integer and divide by $K$, losing
+a factor at most two. The maximal bound at that integer still
+applies since it only needs $|j|\le2CJ$. This proves \eqref{tail}.
+
+\section{Uniform tightness}
+Apply \cite[Sections~9--11]{PerEsc} on each row $F^jL$. Outside the events
+bounded by \eqref{tail}, the remaining exceptions for bins $n\ge M$
+are covered by the visit failure set $Z_M^{\rm bad}$ of~\cite{PerEsc} tested
+at the corresponding oriented time $k$ from $F^jL$. Its frequency
+tends to $\mu(Z_M^{\rm bad})$ by \eqref{source}, and this mass
+tends to zero. This uses a common typical set for all integer shifts.
+
+For clarity, let $p_{K,I}$ denote the empirical probability of
+$B^k F^jL$. In each row, a primal minimum below $\eta e^{-M}$
+outside the exceptions forces a small second minimum for a fraction
+$>1-3d$ of a backward interval ending at $k$, with cutoff
+$v_M=4\eta e^{-dM/2}$, $0<d<1/4$. The discrete maximal bound
+in \cite[Section~11]{PerEsc} applies to that finite row. Add the inequalities
+over $j$ before taking any limit. This gives
+\[
+ p_{K,I}(\lambda_1<\eta e^{-M},\lambda_2\ge v_M)
+ \le \frac{3d}{1-3d}+\text{exceptional fraction}.
+\]
+
+
+Fix a positive second-minimum cutoff, take the upper limit in $K$
+uniformly in $I$, then let $M\to\infty$ and $d\downarrow0$ through
+a sequence. The last display gives vanishing joint tails. Two
+independent dual vectors shorter than $u$ force
+$\lambda_1<2u^2$ and $\lambda_2\ge 1/(3u)$ by the cross product
+and integrality. Thus small dual second minima have vanishing
+frequency. The dual test of~\cite{PerEsc} forces dual second minimum below
+$4\eta e^{-M/16}$ for a fraction $>1/9$ of a backward interval
+whenever the dual first minimum is below $\eta e^{-M}$ outside
+the exceptions. Applying the same row estimate with factor nine
+proves vanishing dual first-minimum tails. The primal and dual
+tests may use different fixed $\eta$. By Mahler compactness,
+every limit of $p_{K,I}$ gives full mass to $X$.
+
+\section{Conditioning in a joint limit}
+Record the pair
+\[
+ x=F^{k+j}L,\qquad z=B^k F^jL=A_kx,\qquad A_k=B^k F^{-k}.
+\]
+The first and third entries of $A_k$ coincide, so $A_k$ commutes
+with $U$. In particular $w=U(-y(x))z$ is constant on each past
+fiber as a function of $x$ for fixed $k$. For any weak limit
+$\rho$ of these empirical pairs, the first marginal is $\mu$
+by \eqref{source}, the second lives in $X$, and
+\begin{equation}\label{resample}
+  \law_\rho(x\mid \xi(x),w)=\mu_x^\xi
+\end{equation}
+where $\xi(x)$ denotes the past name and $\mu_x^\xi$ is the
+original conditional law given that name.
+
+Here are details. For continuous real $f$ on $K_0$, a bounded
+past cylinder function $a$, and continuous $g$ on $\bar X$, consider
+\[
+ \big(f(x)-\EE_\mu(f\mid\xi)(x)\big)\,a(x)\,g(w).
+\]
+Its empirical mean tends to zero. First replace $f$ by
+$f_r=\EE_\mu(f\mid\xi_r)$, for an integer $r\ge1$. The last two
+factors are past-measurable in $x$ since the source law is standard
+Borel and they are constant on the conditional fibers.
+
+
+At $j=0$ the product with the centered $f_r$ is measurable at
+$k+r$ with zero conditional expectation at $k$. Null sets are
+harmless by invariance and countability. The residue-class argument
+of Section~4 with fixed length $r$ gives uniform convergence for
+$J\le K$. For $J>K$ the centered $K$-average at $j=0$ has
+$L^2$ norm $O_r(K^{-1/2})$. Apply the same two-sided maximal
+inequality, now along $K=l^2$, $l=1,2,\ldots$. The adjacent
+ratios tend to one, so boundedness permits signed interpolation
+uniformly in $I$ using $|j|\le 2CJ$. Finally \eqref{source} applied
+to $|f-f_r|$ removes the replacement since $\xi_r$ increases to
+the full field.
+
+To pass to $\rho$, approximate the bounded $y$ uniformly by
+finite-valued measurable functions. The action on $\bar X$ is
+jointly continuous, hence $g(U(-y)z)$ is uniformly approximated on
+this bounded range. The resulting products pass to the limit by
+Section~3. Countable dense sets of continuous functions and past
+cylinder indicators suffice, followed by a monotone class argument.
+This proves \eqref{resample}, simultaneously for all the limits.
+
+\section{A pair that excludes zero entropy}
+The $\mu_x^\xi$ are nonatomic almost everywhere. Indeed the
+conditional probability of the actual next $n$ symbols given the
+past is the product of successive one-step probabilities. Its
+negative logarithm divided by $n$ tends by Birkhoff to the
+positive partition entropy. The probability of the singleton is
+bounded by these probabilities. Integrating gives nonatomicity.
+
+Under $\rho$ resample $x'$ independently given the past and $w$,
+then put $z'=U(y(x'))w$. The pair $(x',z')$ has law $\rho$.
+Conditional on the first sample, $z'\ne z$ almost surely. The
+stabilizer of $z$ in $U$ is discrete, and $y$ is injective on the
+past fiber. Thus only countably many coordinates give equality.
+With a quotient metric from a right-invariant Riemannian metric
+on $\SL_3(\R)$,
+\[
+  \dist(B^{-n}z,B^{-n}z')\le C_0 e^{-n\tau}
+\]
+by conjugating the bounded relative shear. No lower bound on
+the target injectivity radius is needed.
+
+
+Write $\nu$ for the target marginal. It is $B$-invariant by the
+$k$ endpoints. Almost every $B$-ergodic component of $\nu$ has
+positive entropy. To prove this, the two samples have the same
+component label almost surely. For example take backward Birkhoff
+averages of a countable determining family of compactly supported
+Lipschitz functions. Their averages agree by exponential approach,
+and they determine the component. Disintegrate the pair over this
+label. Both marginals then equal the given component almost
+everywhere, with distinct backward-asymptotic samples.
+
+If one of these component laws has zero entropy, choose a countable
+separating family of balls for which the backward itineraries of the
+coupled pair eventually agree for each ball. Indeed for any center
+the total length of the sets of separating radii at times $-n$ is
+summable, by the distance bound. Fubini permits a dense countable
+choice of radii at each of a dense countable set of centers.
+For each such binary partition zero entropy says that the present
+symbol is a measurable function of the strict past. This rule
+holds simultaneously at all integer times for both marginals.
+Agreement sufficiently far in the past propagates to time zero.
+The balls separate points, contradicting $z\ne z'$.
+
+\section{Identification on rectangles}
+When $J\to\infty$ too, $\nu$ is invariant under the group
+$\Gamma_0=\langle B,F\rangle$ by the two endpoint bounds.
+Almost every $\Gamma_0$-ergodic component $\omega$ has positive
+$B$-entropy. This follows by refining its decomposition into
+$B$-ergodic components and using the entropy decomposition formula.
+Average $\omega$ over a fundamental rectangle for $\Gamma_0$
+in the full positive diagonal group $A$. The resulting probability
+is $A$-invariant and ergodic, being a factor of the suspension of
+the ergodic lattice action. Indeed an invariant function on the
+suspension lifts to an essentially translation-invariant function
+in the real group coordinate, hence a function of the other
+coordinate invariant under $\Gamma_0$. The averaged law still has
+positive $B$-entropy by the same decomposition formula, since
+all translations commute with $B$.
+
+
+By Einsiedler--Katok--Lindenstrauss \cite[Theorem~1.3 and Corollary~1.4]{EKL} this average equals $m$, since three is prime.
+Haar is $B$-ergodic by Howe--Moore~\cite{HM}. As the translates in
+the average are all $B$-invariant they must be Haar almost
+everywhere by extremality. Hence $\omega=m$ and $\nu=m$.
+
+There is also a joint conclusion for the grid in Section~6.
+The joint limit is invariant under $(F,B)$ and $(F,F)$, hence
+under $(\id,BF^{-1})$. The latter target transformation is
+unbounded in its powers, so Haar is ergodic for it. Disintegrating
+over the source gives $\rho=\mu\otimes m$, again by extremality.
+
+\section{Continuous time and single-direction limits}
+For rectangles replace the two integrals by translates of the
+grid empirical measures over a cell of size $\Delta$ by $\tau$.
+Boundary losses are $O(1/R+1/H)$. Haar is invariant under the
+cell translations, proving continuous convergence. For any other
+fixed mesh or mixed sampling, any limit is invariant under its
+sampled steps or continuous directions by the endpoints.
+Averaging it over the sampled cells gives the continuous limit.
+Haar is ergodic under each nontrivial step, so extremality again
+gives Haar. The argument works for every fixed mesh on the
+original full-measure set, including phases varying modulo the mesh.
+
+For a single moving translate choose $j=\lfloor t/\tau\rfloor$,
+$K=\lfloor R/\Delta\rfloor$, $I=\{j\}$. Pass to a subsequence
+where the phase $t-j\tau$ converges and the grid laws converge.
+The continuous limit is the corresponding fixed phase translate
+of the average over $0\le s<\Delta$ of $(D_s)_*\nu$. It is a
+probability on $X$. Almost every $B$-ergodic component has positive
+entropy by Section~7, also after averaging the translates by
+uniqueness of ergodic decomposition. Grouping by flow components
+and using entropy scaling gives the assertion at time one.
+By Fubini almost every $v$ admits a good suspension phase.
+Removing this phase only translates by a fixed $T$ element, so
+the conclusions hold for $L(v)$.
+
+
+Finally if uniformity in Theorem~\ref{rays} failed for a continuous
+test on $\bar X$, choose offending $\nu_i\in\mathcal M_C(v)$ and
+$H_i\to\infty$. Approximate each $\nu_i$ by a defining empirical
+law with $R_i>i$, on the single continuous test obtained by
+averaging the original test under $T_u$ for $0\le u\le H_i$,
+with error below $1/i$. This contradicts Theorem~\ref{main}.
+All the conclusions concern actual probabilities, so the resulting
+weak convergence also holds on $X$.\hfill$\square$
+
+\section{A consequence for individual translates}
+For any open neighborhood $\mathcal O$ of $m$ in the probabilities
+on $\bar X$, for almost every $v$,
+\[
+ \frac1H\left|\{t\in[b,b+H]:P_R(T_t L(v))\notin\mathcal O\}\right|
+ \longrightarrow0
+\]
+in the same moving windows. Indeed every limit distribution of
+these probabilities is supported on $D$-invariant laws by the
+endpoint estimate. Its barycenter is $m$ by Theorem~\ref{main},
+so it is the point mass at $m$. The identical argument applies
+to a fixed discrete transverse mesh, in particular the period $h$
+corresponding to powers of $\gamma^2$. A sparse sequence of bad
+translates, even one containing zero, is still consistent with this
+conclusion. This is the remaining issue for a single fixed ray.
+
+\paragraph{Dependencies and verification.}
+This companion manuscript uses the conditional partition and finite-horizon tightness estimates from~\cite{PerEsc} together with measure classification from~\cite{EKL} and ergodicity from~\cite{HM}. The accompanying script \texttt{check\_rectangles.py} independently verifies moving-interval orientations, shear recentering identities, and martingale residue scheduling.
+
+
+\section*{AI-Assistance Disclosure}
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying verification archive is provided solely as an independent sanity check on finite identities and instances. Independent human peer review and formal historical priority remain unestablished.
+
+\begin{thebibliography}{9}
+\bibitem{PerEsc} T. Peronvuo, \emph{No Escape of Mass for Positive-Entropy Toral Measures via Primal and Dual Successive Minima}, Preprint, 28 December 2026, Sections~1--2, 6, and~9--11.
+\bibitem{EKL} M. Einsiedler, A. Katok, and E. Lindenstrauss, \href{https://arxiv.org/pdf/math/0612721}{\emph{Invariant measures and the set of exceptions to Littlewood's conjecture}}, Ann. of Math. 164 (2006), 513--560, Theorem~1.3 and Corollary~1.4.
+\bibitem{HM} R. Howe and C. Moore, \emph{Asymptotic properties of unitary representations}, J. Funct. Anal. 32 (1979), 72--96.
+\end{thebibliography}
+\end{document}
